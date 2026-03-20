@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sayohat Dunyosi — World Travel</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --n9:#050d1a; --n8:#0a1628; --n7:#0d1f3c; --n6:#122850; --n5:#1a3a6b;
+  --b5:#1e88e5; --b4:#42a5f5; --b3:#64b5f6; --b2:#90caf9; --b1:#bbdefb;
+  --cy:#00bcd4; --cyl:#26c6da;
+  --wh:#fff; --ow:#e8f1fb;
+  --gl:rgba(255,255,255,0.07); --glh:rgba(255,255,255,0.12); --gb:rgba(255,255,255,0.13);
+  --tr:all 0.4s cubic-bezier(0.4,0,0.2,1);
+  --trf:all 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--n8);color:var(--wh);overflow-x:hidden;min-height:100vh}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:70px;padding:0 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(24px) saturate(180%);
+  background:rgba(5,13,26,0.78);
+  border-bottom:1px solid var(--gb);
+  transition:var(--tr);
+}
+header.scrolled{background:rgba(5,13,26,0.97);box-shadow:0 4px 32px rgba(0,0,0,.55)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--b5),var(--cy));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.logo-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;background:linear-gradient(135deg,#fff,var(--b2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-sub{font-size:10px;font-weight:500;color:var(--b3);letter-spacing:.15em;text-transform:uppercase;display:block;margin-top:-3px}
+.lang-switcher{display:flex;align-items:center;gap:4px;background:var(--gl);border:1px solid var(--gb);border-radius:50px;padding:4px}
+.lang-btn{background:none;border:none;cursor:pointer;padding:6px 16px;border-radius:50px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.08em;transition:var(--trf)}
+.lang-btn.active{background:linear-gradient(135deg,var(--b5),var(--cy));color:#fff;box-shadow:0 2px 12px rgba(30,136,229,.45)}
+.lang-btn:hover:not(.active){color:#fff;background:var(--glh)}
+
+/* ── HERO ── */
+.hero{position:relative;height:100vh;min-height:680px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;transform:scale(1.06);transition:transform 8s ease-out}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,13,26,.25) 0%,rgba(5,13,26,.55) 45%,rgba(5,13,26,.9) 80%,#0a1628 100%)}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{position:absolute;width:2px;height:2px;background:var(--b3);border-radius:50%;opacity:0;animation:fp linear infinite}
+@keyframes fp{0%{opacity:0;transform:translateY(0) scale(0)}10%{opacity:.7}90%{opacity:.3}100%{opacity:0;transform:translateY(-100vh) scale(1)}}
+.hero-inner{position:relative;z-index:2;text-align:center;max-width:880px;padding:0 24px;margin-top:-40px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gl);border:1px solid var(--gb);backdrop-filter:blur(16px);border-radius:50px;padding:8px 20px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyl);margin-bottom:24px;animation:fu .8s .2s both}
+.badge-dot{width:6px;height:6px;background:var(--cy);border-radius:50%;animation:pd 2s infinite}
+@keyframes pd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.5)}}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(44px,7.5vw,90px);font-weight:700;line-height:1.07;letter-spacing:-.02em;margin-bottom:20px;animation:fu .8s .35s both}
+.hero-title span{display:block}
+.hero-title .grad{background:linear-gradient(135deg,var(--b3),var(--cyl),var(--b2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(15px,1.8vw,19px);color:rgba(255,255,255,.6);max-width:580px;margin:0 auto 44px;line-height:1.75;animation:fu .8s .5s both}
+.hero-btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--b5),var(--cy));color:#fff;border:none;cursor:pointer;padding:17px 40px;border-radius:50px;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;box-shadow:0 8px 32px rgba(30,136,229,.45);transition:var(--tr);animation:fu .8s .65s both}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(30,136,229,.65)}
+.hero-stats{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:56px;animation:fu .8s .9s both}
+.stat-num{font-size:34px;font-weight:800;background:linear-gradient(135deg,#fff,var(--b2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.5;animation:fi 1s 1.5s both}
+.hero-scroll span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--b2)}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--b3),transparent);animation:sp 2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.3;transform:scaleY(.5)}}
+
+/* ── COUNTRIES SECTION ── */
+.countries-sec{padding:96px 48px 120px;max-width:1520px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:60px}
+.sec-lbl{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);margin-bottom:14px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,52px);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin-bottom:14px;background:linear-gradient(135deg,#fff,var(--b2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-desc{font-size:16px;color:rgba(255,255,255,.48);max-width:480px;margin:0 auto;line-height:1.7}
+
+/* GRID */
+.c-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.c-card{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;aspect-ratio:3/4;background:var(--n7);transition:var(--tr)}
+.c-card:hover{transform:translateY(-10px) scale(1.025);box-shadow:0 36px 88px rgba(0,0,0,.65),0 0 0 1.5px rgba(30,136,229,.35);z-index:3}
+.c-img{position:absolute;inset:0;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.c-card:hover .c-img{transform:scale(1.1)}
+.c-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,13,26,.98) 0%,rgba(5,13,26,.55) 40%,rgba(5,13,26,.08) 70%,transparent 100%);transition:var(--tr)}
+.c-card:hover .c-overlay{background:linear-gradient(to top,rgba(5,13,26,.98) 0%,rgba(5,13,26,.7) 50%,rgba(5,13,26,.25) 78%,rgba(30,136,229,.12) 100%)}
+.c-glow{position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(30,136,229,0);transition:var(--tr);pointer-events:none}
+.c-card:hover .c-glow{box-shadow:inset 0 0 0 1.5px rgba(30,136,229,.55),0 0 48px rgba(30,136,229,.18)}
+.c-body{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px}
+.c-flag{font-size:38px;line-height:1;margin-bottom:10px;display:block;transition:transform .3s ease;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.c-card:hover .c-flag{transform:scale(1.18) rotate(-6deg)}
+.c-name{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;line-height:1.2;margin-bottom:5px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.c-sub{font-size:11px;font-weight:500;color:var(--b3);letter-spacing:.05em;margin-bottom:13px}
+.c-cta{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(30,136,229,.22),rgba(0,188,212,.22));border:1px solid rgba(30,136,229,.38);border-radius:10px;padding:9px 14px;font-size:12px;font-weight:600;color:var(--b2);transform:translateY(12px);opacity:0;transition:var(--tr);backdrop-filter:blur(8px)}
+.c-card:hover .c-cta{transform:translateY(0);opacity:1}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;z-index:500;background:rgba(5,13,26,.93);backdrop-filter:blur(22px);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:36px 20px;opacity:0;visibility:hidden;transition:all .45s cubic-bezier(.4,0,.2,1)}
+.overlay.open{opacity:1;visibility:visible}
+.modal{background:linear-gradient(150deg,var(--n7),var(--n8));border:1px solid var(--gb);border-radius:26px;width:100%;max-width:1080px;overflow:hidden;transform:translateY(60px) scale(.94);transition:all .5s cubic-bezier(.34,1.56,.64,1);box-shadow:0 48px 128px rgba(0,0,0,.75);margin:auto}
+.overlay.open .modal{transform:translateY(0) scale(1)}
+.m-hero{position:relative;height:340px;overflow:hidden;flex-shrink:0}
+.m-hero-img{position:absolute;inset:0}
+.m-hero-img img{object-position:center 40%}
+.m-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,13,26,.15) 0%,rgba(5,13,26,.45) 55%,var(--n7) 100%)}
+.m-hero-foot{position:absolute;bottom:0;left:0;right:0;padding:32px 44px 28px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between}
+.m-flag{font-size:52px;line-height:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));flex-shrink:0}
+.m-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,46px);font-weight:700;line-height:1.08;text-shadow:0 2px 16px rgba(0,0,0,.5);flex:1;margin-left:16px}
+.m-close{background:var(--gl);border:1px solid var(--gb);backdrop-filter:blur(12px);border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;color:#fff;transition:var(--trf);flex-shrink:0;margin-left:20px}
+.m-close:hover{background:rgba(255,255,255,.18);transform:rotate(90deg)}
+.m-body{padding:44px}
+
+/* Info chips */
+.m-chips{display:flex;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:10px;background:var(--gl);border:1px solid var(--gb);border-radius:12px;padding:11px 16px;flex:1;min-width:170px}
+.chip-icon{width:34px;height:34px;background:linear-gradient(135deg,rgba(30,136,229,.28),rgba(0,188,212,.28));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--b3);flex-shrink:0}
+.chip-lbl{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.38);margin-bottom:2px}
+.chip-val{font-size:13px;font-weight:600;color:var(--ow);line-height:1.3}
+.m-desc{font-size:15.5px;line-height:1.82;color:rgba(255,255,255,.63);margin-bottom:44px;padding:22px 26px;background:var(--gl);border:1px solid var(--gb);border-radius:14px;border-left:3px solid var(--b5)}
+.places-hd{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.places-hd::before{content:'';width:4px;height:22px;background:linear-gradient(to bottom,var(--b5),var(--cy));border-radius:4px;display:block;flex-shrink:0}
+.places-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.p-card{border-radius:14px;overflow:hidden;background:var(--n6);border:1px solid var(--gb);transition:var(--tr)}
+.p-card:hover{transform:translateY(-6px);box-shadow:0 22px 52px rgba(0,0,0,.55),0 0 0 1px rgba(30,136,229,.22)}
+.p-img{position:relative;height:192px;overflow:hidden}
+.p-img img{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.p-card:hover .p-img img{transform:scale(1.09)}
+.p-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(5,13,26,.72) 0%,transparent 60%)}
+.p-num{position:absolute;top:12px;left:12px;width:30px;height:30px;background:linear-gradient(135deg,var(--b5),var(--cy));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;z-index:2;box-shadow:0 4px 14px rgba(30,136,229,.55)}
+.p-info{padding:16px 18px 18px}
+.p-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin-bottom:7px;line-height:1.3}
+.p-desc{font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.52)}
+
+/* ── FOOTER ── */
+footer{background:var(--n9);border-top:1px solid var(--gb);padding:60px 48px 36px;margin-top:72px}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px;max-width:1140px;margin:0 auto 44px}
+.ft-brand p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.42);margin-top:14px;max-width:300px}
+.ft-socials{display:flex;gap:10px;margin-top:22px}
+.soc{width:38px;height:38px;background:var(--gl);border:1px solid var(--gb);border-radius:9px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.48);font-size:15px;transition:var(--trf);cursor:pointer}
+.soc:hover{background:linear-gradient(135deg,rgba(30,136,229,.3),rgba(0,188,212,.3));border-color:rgba(30,136,229,.4);color:#fff;transform:translateY(-2px)}
+.ft-col h4{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--b3);margin-bottom:18px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ft-links li a{font-size:14px;color:rgba(255,255,255,.42);transition:var(--trf)}
+.ft-links li a:hover{color:#fff;padding-left:4px}
+.ft-bot{max-width:1140px;margin:0 auto;padding-top:28px;border-top:1px solid var(--gb);display:flex;align-items:center;justify-content:space-between}
+.ft-bot p{font-size:13px;color:rgba(255,255,255,.3)}
+.ft-tags{display:flex;gap:7px}
+.ft-tag{font-size:10px;padding:4px 11px;border-radius:50px;background:var(--gl);border:1px solid var(--gb);color:rgba(255,255,255,.33)}
+
+/* ── ANIMATIONS ── */
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:.5}}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--n9)}
+::-webkit-scrollbar-thumb{background:var(--n5);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--b5)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1200px){.c-grid{grid-template-columns:repeat(3,1fr)}.countries-sec{padding:72px 32px 96px}}
+@media(max-width:900px){.c-grid{grid-template-columns:repeat(2,1fr)}.places-grid{grid-template-columns:1fr 1fr}.m-body{padding:28px}.m-hero-foot{padding:24px 28px 22px}.ft-grid{grid-template-columns:1fr;gap:28px}}
+@media(max-width:640px){.c-grid{grid-template-columns:1fr 1fr;gap:12px}header{padding:0 18px}.countries-sec{padding:56px 18px 72px}.c-card{aspect-ratio:2/3}.hero-stats{display:none}.places-grid{grid-template-columns:1fr}.m-chips{flex-direction:column}.m-body{padding:20px}.m-hero{height:250px}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="logo">
+    <div class="logo-icon"><img src="./png travel/photo_2026-03-20_12-16-00.jpg" alt="travel" style="border-radius: 50%;"></div>
+    <div>
+      <span class="logo-name">Sayohat Dunyosi</span>
+      <span class="logo-sub" style="margin-top: 5PX;">A-Travel</span>
+    </div>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="hbg"></div>
+  <div class="particles" id="parts"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span><span id="t_badge">Premium Sayohat Xizmati</span></div>
+    <h1 class="hero-title">
+      <span id="t_h1">Dunyoni</span>
+      <span class="grad" id="t_h2">Kashf Eting</span>
+    </h1>
+    <p class="hero-sub" id="t_sub">5 ta eng zo'r davlatni kezib, har birining betakror joylarini ko'ring. Unutilmas sarguzashtlar sizni kutmoqda.</p>
+    <button class="hero-btn" onclick="document.getElementById('csec').scrollIntoView({behavior:'smooth'})">
+      <i class="fa-solid fa-compass"></i><span id="t_cta">Davlatlarni Ko'rish</span>
+    </button>
+  </div>
+  <!-- <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">5</div><div class="stat-lbl" id="t_s1">Davlat</div></div>
+    <div class="stat-item"><div class="stat-num">15</div><div class="stat-lbl" id="t_s2">Eng Zo'r Joy</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl" id="t_s3">Til</div></div>
+  </div> -->
+  <div class="hero-scroll"><span id="t_scroll">Pastga</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- COUNTRIES -->
+<section class="countries-sec" id="csec">
+  <div class="sec-head">
+    <div class="sec-lbl" id="t_slbl">Sayohat Manzillari</div>
+    <h2 class="sec-title" id="t_stit">Eng Zo'r 5 ta Davlat</h2>
+    <p class="sec-desc" id="t_sdesc">Har bir davlatga bosing va uning eng mashhur joylarini kashf eting</p>
+  </div>
+  <div class="c-grid" id="cgrid"></div>
+</section>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="bgClose(event)">
+  <div class="modal" id="modal">
+    <div class="m-hero">
+      <div class="m-hero-img"><img id="mImg" src="" alt=""/></div>
+      <div class="m-hero-foot">
+        <span class="m-flag" id="mFlag"></span>
+        <h2 class="m-title" id="mName"></h2>
+        <button class="m-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+    <div class="m-body">
+      <div class="m-chips" id="mChips"></div>
+      <p class="m-desc" id="mDesc"></p>
+      <div class="places-hd" id="mPlacesHd">Top 3 ta Eng Zo'r Joy</div>
+      <div class="places-grid" id="mPlaces"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <div class="logo">
+        <div class="logo-icon"><img src="./png travel/photo_2026-03-20_12-16-00.jpg" alt="travel" style="border-radius: 50%;"></div>
+        <div>
+          <span class="logo-name">Sayohat Dunyosi</span>
+          <span class="logo-sub" style="margin-top: 5px;">A-Travel</span>
+        </div>
+      </div>
+      <p id="t_fdesc">Dunyo bo'ylab eng yaxshi sayohat tajribalarini sizga taqdim etamiz. Professional xizmat, ishonchli hamkor.</p>
+      <div class="ft-socials">
+        <div class="soc"><i class="fa-brands fa-instagram"></i></div>
+        <div class="soc"><i class="fa-brands fa-telegram"></i></div>
+        <div class="soc"><i class="fa-brands fa-youtube"></i></div>
+        <div class="soc"><i class="fa-brands fa-facebook"></i></div>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4 id="t_fdest">Manzillar</h4>
+      <ul class="ft-links">
+        <li><a href="#">🇹🇷 Turkiya</a></li>
+        <li><a href="#">🇦🇪 BAA (Dubai)</a></li>
+        <li><a href="#">🇪🇬 Misr</a></li>
+        <li><a href="#">🇮🇹 Italiya</a></li>
+        <li><a href="#">🇹🇭 Tailand</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4 id="t_fcon">Aloqa</h4>
+      <ul class="ft-links">
+        <li><a href="#">📞 +998 90 000 00 00</a></li>
+        <li><a href="#">✉️ info@sayohat.uz</a></li>
+        <li><a href="#">📍 Toshkent, O'zbekiston</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2026 Sayohat Dunyosi. <span id="t_frights">Barcha huquqlar himoyalangan.   Abduvaliyev.A</span></p>
+    <div class="ft-tags"><span class="ft-tag">HTML</span><span class="ft-tag">CSS</span><span class="ft-tag">JS</span></div>
+  </div>
+</footer>
+
+<script>
+/* ──────────────────────────────────────────
+   DATA
+────────────────────────────────────────── */
+const DATA = [
+  {
+    id:'turkey', flag:'🇹🇷',
+    cover:'https://idsb.tmgrup.com.tr/ly/uploads/images/2021/09/28/148024.jpeg',
+    name:{uz:'Turkiya',ru:'Турция',en:'Turkey'},
+    capital:{uz:'Anqara',ru:'Анкара',en:'Ankara'},
+    currency:{uz:'Turk lirasi (TRY)',ru:'Турецкая лира (TRY)',en:'Turkish Lira (TRY)'},
+    bestTime:{uz:'Aprel – Iyun, Sentyabr – Noyabr',ru:'Апрель – Июнь, Сентябрь – Ноябрь',en:'April – June, Sep – Nov'},
+    lang:{uz:'Turk tili',ru:'Турецкий',en:'Turkish'},
+    desc:{
+      uz:'Turkiya Osiyo va Yevropani bogʻlovchi betakror mamlakat. Ming yillik tarix, ajoyib meʼmorchilik va boy madaniyat sayyohlarni maftun etadi. Moviy dengiz qirgʻoqlari, sirli Kapadokiya va Istanbulning goʻzalligi sizni unutilmas safarga chorlamoqda.',
+      ru:'Турция — удивительная страна, соединяющая Азию и Европу. Тысячелетняя история, великолепная архитектура и богатая культура восхищают туристов. Лазурные берега, таинственная Каппадокия и красота Стамбула зовут в незабываемое путешествие.',
+      en:'Turkey is a unique country bridging Asia and Europe. Millennia of history, stunning architecture and rich culture captivate visitors. Azure coastlines, mysterious Cappadocia and the beauty of Istanbul invite you on an unforgettable journey.'
+    },
+    places:[
+      {
+        name:{uz:"Ko'k Masjid, Istanbul",ru:'Голубая Мечеть, Стамбул',en:'Blue Mosque, Istanbul'},
+        img:'https://images.unsplash.com/photo-1559628233-100c798642d4?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"XVII asrda qurilgan Sultonaxmet masjidi — Istanbulning ramzi. 6 ta minorasi va ko'k iznik plitkalar bilan bezatilgan ulkan gumbazi bilan bu masjid dunyodagi eng go'zal inshootlardan biri hisoblanadi.",
+          ru:'Мечеть Султанахмет XVII века — символ Стамбула. Шесть минаретов и огромный купол, украшенный синими изникскими изразцами, делают её одним из красивейших сооружений мира.',
+          en:'The 17th-century Sultanahmet Mosque is the symbol of Istanbul. Six minarets and a massive dome adorned with blue Iznik tiles make it one of the most beautiful structures in the world.'
+        }
+      },
+      {
+        name:{uz:'Kapadokiya',ru:'Каппадокия',en:'Cappadocia'},
+        img:'https://images.unsplash.com/photo-1519677100-5f39e52f3ed5?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Kapadokiya Markaziy Turkiyadagi g'ayrioddiy vulqon manzarasi bilan mashhur. Parilar bachlari, qoyaga o'yilgan uylar va er osti shaharlari kutmoqda. Tong pallasida havo sharida uchish — eng unutilmas tajriba.",
+          ru:'Каппадокия знаменита уникальным вулканическим рельефом. Сказочные трубы, высеченные в скалах дома и подземные города ждут вас. Полёт на воздушном шаре на рассвете — самое незабываемое впечатление.',
+          en:'Cappadocia is famous for its extraordinary volcanic landscape. Fairy chimneys, rock-carved homes and underground cities await. A hot air balloon ride at dawn is the most unforgettable experience.'
+        }
+      },
+      {
+        name:{uz:'Pamuqkale',ru:'Памуккале',en:'Pamukkale'},
+        img:'https://images.unsplash.com/photo-1568252542512-9fe8fe9c87bb?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:'"Paxta qal\'asi" ma\'nosi — oq ohaktosh terasalari va shifobaxsh buloqlari bilan mashhur. UNESCO merosi ro\'yxatidagi bu joy tabiiy issiq havzalarda suzish imkonini beradi.',
+          ru:'«Хлопковый замок» — белые известняковые террасы и целебные источники, внесённые в список ЮНЕСКО. Купание в природных тёплых бассейнах — незабываемый опыт.',
+          en:'"Cotton Castle" — white limestone terraces and healing hot springs listed by UNESCO. Swimming in natural warm pools is an unforgettable experience.'
+        }
+      }
+    ]
+  },
+  {
+    id:'uae', flag:'🇦🇪',
+    cover:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85',
+    name:{uz:'BAA (Dubai)',ru:'ОАЭ (Дубай)',en:'UAE (Dubai)'},
+    capital:{uz:'Abu Dabi',ru:'Абу-Даби',en:'Abu Dhabi'},
+    currency:{uz:'BAA dirhami (AED)',ru:'Дирхам ОАЭ (AED)',en:'UAE Dirham (AED)'},
+    bestTime:{uz:'Noyabr – Aprel',ru:'Ноябрь – Апрель',en:'November – April'},
+    lang:{uz:'Arab tili',ru:'Арабский',en:'Arabic'},
+    desc:{
+      uz:"Birlashgan Arab Amirliklari — zamonaviy me'morchilik va hashamatli turizm markazi. Dubai osmono'par binoalari, sun'iy orollari va cho'l sarguzashtlari bilan butun dunyodan sayyohlarni jalb etadi. Kelajak shahri — Dubai.",
+      ru:'ОАЭ — центр современной архитектуры и роскошного туризма. Небоскрёбы Дубая, искусственные острова и приключения в пустыне привлекают миллионы туристов. Дубай — город будущего.',
+      en:'The UAE is a hub of modern architecture and luxury tourism. Dubai\'s skyscrapers, artificial islands and desert adventures attract millions. Dubai is truly a city of the future.'
+    },
+    places:[
+      {
+        name:{uz:'Burj Xalifa',ru:'Бурдж-Халифа',en:'Burj Khalifa'},
+        img:'https://images.unsplash.com/photo-1490804545-3b13ff23abba?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Burj Xalifa — 828 metr balandligi bilan dunyodagi eng baland bino. 163 qavatli bu ulkan inshoot Dubayning ramziga aylangan. 124-va 148-qavatlardagi kuzatuv maydonchasidan butun shahar ko'rinadi.",
+          ru:'Бурдж-Халифа высотой 828 метров — самое высокое здание мира. 163-этажный небоскрёб — символ Дубая. Со смотровых площадок на 124-м и 148-м этажах виден весь город.',
+          en:'Burj Khalifa at 828 meters is the world\'s tallest building. This 163-floor skyscraper is the symbol of Dubai. Observation decks on floors 124 and 148 offer breathtaking panoramic views.'
+        }
+      },
+      {
+        name:{uz:'Palm Jumeyra',ru:'Пальма Джумейра',en:'Palm Jumeirah'},
+        img:'https://images.unsplash.com/photo-1538648759472-7251f7d34b3c?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Palm Jumeyra — Fors Ko'rfazida xurmo shaklidagi sun'iy orol. 10 dan ortiq besh yulduzli mehmonxona va 4,000 dan ortiq villa joylashgan bu orol dunyodagi eng buyuk muhandislik loyihalaridan biri.",
+          ru:'Пальма Джумейра — искусственный остров в форме пальмы в Персидском заливе. Более 10 пятизвёздочных отелей и 4000+ вилл. Один из крупнейших инженерных проектов мира.',
+          en:'Palm Jumeirah is an artificial palm-shaped island in the Persian Gulf hosting 10+ five-star hotels and 4,000+ villas. One of the largest engineering projects in the world.'
+        }
+      },
+      {
+        name:{uz:"Dubai cho'l safari",ru:'Сафари в пустыне',en:'Desert Safari'},
+        img:'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Dubai cho'lida safari — shahar hayotidan butunlay farqli sarguzasht. 4x4 mashinada qumli do'nglar, tuya minish, qum surfing va yulduzlar ostida arab milliy ziyofati sizni kutmoqda.",
+          ru:'Сафари в пустыне — приключение, противоположное городской жизни. Езда по дюнам на внедорожнике, верблюды, сёрфинг на песке и арабский ужин под звёздным небом.',
+          en:'Desert Safari is an adventure opposite to city life. Dune bashing in a 4x4, camel riding, sandboarding and a traditional Arabic dinner under the stars await you.'
+        }
+      }
+    ]
+  },
+  {
+    id:'egypt', flag:'🇪🇬',
+    cover:'https://uz.cosmotravel.uz/thumb/2/vke0u6KVFX4uBHKq4mKtOQ/1200r/d/hm.jpg',
+    name:{uz:'Misr',ru:'Египет',en:'Egypt'},
+    capital:{uz:'Qohira',ru:'Каир',en:'Cairo'},
+    currency:{uz:'Misr funti (EGP)',ru:'Египетский фунт (EGP)',en:'Egyptian Pound (EGP)'},
+    bestTime:{uz:'Oktyabr – Aprel',ru:'Октябрь – Апрель',en:'October – April'},
+    lang:{uz:'Arab tili',ru:'Арабский',en:'Arabic'},
+    desc:{
+      uz:"Misr — 7000 yillik sivilizatsiya davomchidir. Fir'avnlar davridagi yodgorliklar, muazzam piramidalar, Nil daryosi va Qizil dengiz sohillarining go'zalligi bu mamlakatni dunyoning eng mashhur turistik manzillaridan biriga aylantirgan.",
+      ru:'Египет — преемник 7000-летней цивилизации. Памятники фараонов, пирамиды, Нил и красота берегов Красного моря сделали страну одним из самых известных туристических направлений в мире.',
+      en:'Egypt is the heir of a 7,000-year civilization. Pharaonic monuments, pyramids, the Nile River and the Red Sea coast have made it one of the world\'s most famous tourist destinations.'
+    },
+    places:[
+      {
+        name:{uz:'Giza piramidalari',ru:'Пирамиды Гизы',en:'Pyramids of Giza'},
+        img:'https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Giza piramidalari — qadimgi dunyo 7 mo'jizasining yagona tirik vakili. Buyuk Xeops piramidasi 4500 yil oldin qurilgan va 138 metr balandlikda tik turibdi. Ulkan Sfinks ham shu yerda.",
+          ru:'Пирамиды Гизы — единственное сохранившееся чудо Древнего мира. Великая пирамида Хеопса построена 4500 лет назад и возвышается на 138 метров. Здесь же колоссальный Сфинкс.',
+          en:'The Pyramids of Giza are the only surviving wonder of the ancient world. The Great Pyramid of Khufu built 4,500 years ago stands 138 meters tall. The colossal Sphinx is also here.'
+        }
+      },
+      {
+        name:{uz:'Luqsor va Karnak ibodatxonasi',ru:'Луксор и храм Карнак',en:'Luxor & Karnak Temple'},
+        img:'https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Luqsor — 'Ochiq osmon ostidagi muzey'. Dunyodagi eng katta ibodatxona majmuasi — Karnak shu yerda joylashgan. Ulkan ustunlar, hieroglif yozuvlari va sfinkslar safidan iborat yo'lak bor.",
+          ru:'Луксор — «музей под открытым небом». Здесь находится крупнейший в мире храмовый комплекс Карнак: колонны, иероглифы и аллея сфинксов. Ночное световое шоу незабываемо.',
+          en:'Luxor is the "open-air museum". The world\'s largest temple complex Karnak is here: massive columns, hieroglyphic inscriptions and the Avenue of Sphinxes. The night sound-and-light show is unforgettable.'
+        }
+      },
+      {
+        name:{uz:'Qizil dengiz, Sharm el-Shayx',ru:'Красное море, Шарм-эш-Шейх',en:'Red Sea, Sharm el-Sheikh'},
+        img:'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Qizil dengiz — dunyodagi eng go'zal suv osti makoni. Tiniq moviy suv, rang-barang marjon riflari va ekzotik baliqlar sho'ng'inchilarning jannatini yaratadi. Sharm el-Shayx — mukammal kurort.",
+          ru:'Красное море — одно из красивейших мест для дайвинга. Прозрачная вода, цветные кораллы и экзотические рыбы — рай для дайверов. Шарм-эш-Шейх — идеальный курорт.',
+          en:'The Red Sea is one of the world\'s most beautiful dive spots. Crystal clear water, colorful corals and exotic fish create a diver\'s paradise. Sharm el-Sheikh is the perfect resort.'
+        }
+      }
+    ]
+  },
+  {
+    id:'italy', flag:'🇮🇹',
+    cover:'https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?auto=format&fit=crop&w=1200&q=85',
+    name:{uz:'Italiya',ru:'Италия',en:'Italy'},
+    capital:{uz:'Rim',ru:'Рим',en:'Rome'},
+    currency:{uz:'Yevro (EUR)',ru:'Евро (EUR)',en:'Euro (EUR)'},
+    bestTime:{uz:'Aprel – Iyun, Sentyabr – Oktyabr',ru:'Апрель – Июнь, Сентябрь – Октябрь',en:'April – June, Sep – Oct'},
+    lang:{uz:'Italyan tili',ru:'Итальянский',en:'Italian'},
+    desc:{
+      uz:"Italiya — san'at, me'morchilik va gastronomiya dunyoga bergan eng ulug' mamlakat. Qadimiy Rim xarobalari, Renessans rassomligi, Venetsiya kanallari va Amalfi qirg'og'i — har bir shahar alohida shoh asar.",
+      ru:'Италия подарила миру величайшее искусство, архитектуру и гастрономию. Руины Рима, живопись Возрождения, каналы Венеции и побережье Амальфи — каждый город здесь шедевр.',
+      en:'Italy gave the world its greatest art, architecture and gastronomy. Roman ruins, Renaissance painting, Venice\'s canals and the Amalfi Coast — every city here is a masterpiece.'
+    },
+    places:[
+      {
+        name:{uz:'Kolizey, Rim',ru:'Колизей, Рим',en:'Colosseum, Rome'},
+        img:'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Kolizey — 80-milodiy yilda qurilgan va 50,000 tomoshabinga mo'ljallangan ulkan amfiteatr. Gladiatorlar jangi sahnasi bo'lgan bu bino qadimgi dunyo muhandisligining gultoji. UNESCO merosi.",
+          ru:'Колизей — амфитеатр 80 г. н. э. на 50 000 зрителей. Арена гладиаторских боёв — венец инженерии Древнего мира. Объект Всемирного наследия ЮНЕСКО.',
+          en:'The Colosseum built in 80 AD for 50,000 spectators is the pinnacle of ancient engineering. The arena of gladiatorial combat is a UNESCO World Heritage Site.'
+        }
+      },
+      {
+        name:{uz:'Venetsiya kanallari',ru:'Каналы Венеции',en:'Venice Canals'},
+        img:'https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Venetsiya — 118 ta kichik orolda qurilgan va 150 ta kanal orqali bog'langan noyob shahar. Gondolada suzish, San-Marko maydoni, Doj saroyi va Rialto ko'prigi — bu yerning mo'jizalari.",
+          ru:'Венеция — уникальный город на 118 островах, соединённых 150 каналами. Гондолы, площадь Сан-Марко, Дворец Дожей и мост Риальто — чудеса этого города.',
+          en:'Venice is built on 118 islands connected by 150 canals. Gondola rides, St. Mark\'s Square, Doge\'s Palace and the Rialto Bridge are this city\'s wonders.'
+        }
+      },
+      {
+        name:{uz:"Amalfi qirg'og'i",ru:'Побережье Амальфи',en:'Amalfi Coast'},
+        img:'https://images.unsplash.com/photo-1476845012588-c49ddd2daba0?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Amalfi qirg'og'i — UNESCO ro'yxatidagi go'zallik. Rangli uylar qoyaga yopishgan, limon bog'lari hidini tarqatadi. Positano, Ravello va Amalfi — har biri alohida rasm.",
+          ru:'Побережье Амальфи в списке ЮНЕСКО. Разноцветные дома на скалах над морем, аромат лимонов. Позитано, Равелло, Амальфи — каждый городок как картина.',
+          en:'The Amalfi Coast is UNESCO-listed. Colorful houses cling to cliffs above the sea, surrounded by lemon groves. Positano, Ravello and Amalfi — each town is its own painting.'
+        }
+      }
+    ]
+  },
+  {
+    id:'thailand', flag:'🇹🇭',
+    cover:'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=85',
+    name:{uz:'Tailand',ru:'Таиланд',en:'Thailand'},
+    capital:{uz:'Bangkok',ru:'Бангкок',en:'Bangkok'},
+    currency:{uz:'Tailand bati (THB)',ru:'Тайский бат (THB)',en:'Thai Baht (THB)'},
+    bestTime:{uz:'Noyabr – Fevral',ru:'Ноябрь – Февраль',en:'November – February'},
+    lang:{uz:'Tailand tili',ru:'Тайский',en:'Thai'},
+    desc:{
+      uz:"Tailand — 'Tabassum mamlakati' laqabi bilan mashhur Janubi-Sharqiy Osiyo gavhari. Buddist ibodatxonalari, tropik plyajlar, zamonaviy shaharlar va boy milliy oshxona Tailandni sevimli manzilga aylantirgan.",
+      ru:'Таиланд — «Страна улыбок», жемчужина Юго-Восточной Азии. Буддийские храмы, тропические пляжи, современные города и богатая кухня сделали его одним из самых любимых направлений.',
+      en:'Thailand, the "Land of Smiles", is the pearl of Southeast Asia. Buddhist temples, tropical beaches, modern cities and rich cuisine have made it one of the world\'s most beloved destinations.'
+    },
+    places:[
+      {
+        name:{uz:'Grand Saroy, Bangkok',ru:'Большой Дворец, Бангкок',en:'Grand Palace, Bangkok'},
+        img:'https://images.unsplash.com/photo-1563492065-d14c4d7fffbd?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Bangkok'dagi Grand Saroy — Tailand madaniyati va tarixining yuragi. 1782 yildan beri qirollar qarorgohi. Oltin gumbazlar, nafis mozaika va Emerald Budda ibodatxonasi (Wat Phra Kaew) shu yerda.",
+          ru:'Большой Дворец в Бангкоке — сердце Таиланда. Резиденция королей с 1782 года. Золотые шпили, мозаика и храм Изумрудного Будды (Ват Пхра Кэу).',
+          en:'The Grand Palace in Bangkok is the heart of Thailand. Royal residence since 1782. Golden spires, mosaics and the Temple of the Emerald Buddha (Wat Phra Kaew).'
+        }
+      },
+      {
+        name:{uz:'Phuket orollari',ru:'Острова Пхукет',en:'Phuket Islands'},
+        img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Phuket — Tailandning eng katta oroli. Oq qumli plyajlar, Andaman dengizining moviy to'lqinlari, jonli tungi hayot va atrofdagi Phi-Phi, Similan orollari — barchasi sizni kutmoqda.",
+          ru:'Пхукет — крупнейший остров Таиланда. Белый песок, лазурное Андаманское море, яркая ночная жизнь и острова Пхи-Пхи, Симилан рядом.',
+          en:'Phuket is Thailand\'s largest island. White sandy beaches, turquoise Andaman Sea, vibrant nightlife and nearby Phi-Phi and Similan islands all await.'
+        }
+      },
+      {
+        name:{uz:'Chiang May',ru:'Чиангмай',en:'Chiang Mai'},
+        img:'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=85',
+        desc:{
+          uz:"Chiang May — Tailandning shimoliy madaniy poytaxti. 300 dan ortiq buddist ibodatxonalari, filllar bilan muloqot, tungi bozorlar va Yee Peng sham bayrami shu yerda bo'ladi.",
+          ru:'Чиангмай — культурная столица севера Таиланда. 300+ храмов, программы со слонами, ночные рынки и праздник фонариков Йи Пенг.',
+          en:'Chiang Mai is the cultural capital of northern Thailand. 300+ temples, elephant programs, night markets and the magical Yee Peng lantern festival.'
+        }
+      }
+    ]
+  }
+];
+
+/* ──────────────────────────────────────────
+   I18N
+────────────────────────────────────────── */
+const T = {
+  uz:{
+    badge:'Premium Sayohat Xizmati',h1:'Dunyoni',h2:'Kashf Eting',
+    sub:"5 ta eng zo'r davlatni kezib, har birining betakror joylarini ko'ring. Unutilmas sarguzashtlar sizni kutmoqda.",
+    cta:"Davlatlarni Ko'rish",s1:'Davlat',s2:"Eng Zo'r Joy",s3:'Til',scroll:'Pastga',
+    slbl:'Sayohat Manzillari',stit:"Eng Zo'r 5 ta Davlat",sdesc:'Har bir davlatga bosing va uning eng mashhur joylarini kashf eting',
+    cpla:'3 ta eng yaxshi joy',cbtn:"Ko'rish",
+    cap:'Poytaxt',cur:'Valyuta',bst:"Eng yaxshi vaqt",lng:'Til',
+    phd:"Top 3 ta Eng Zo'r Joy",
+    fdesc:"Dunyo bo'ylab eng yaxshi sayohat tajribalarini sizga taqdim etamiz.",
+    fdest:'Manzillar',fcon:'Aloqa',frights:'Barcha huquqlar himoyalangan.'
+  },
+  ru:{
+    badge:'Премиум Туристический Сервис',h1:'Исследуйте',h2:'Мир',
+    sub:'Путешествуйте по 5 лучшим странам и открывайте их уникальные места. Незабываемые приключения ждут вас.',
+    cta:'Посмотреть Страны',s1:'Страны',s2:'Лучших Мест',s3:'Языка',scroll:'Вниз',
+    slbl:'Направления',stit:'Топ 5 Стран',sdesc:'Нажмите на страну и откройте её самые знаменитые места',
+    cpla:'3 лучших места',cbtn:'Открыть',
+    cap:'Столица',cur:'Валюта',bst:'Лучшее время',lng:'Язык',
+    phd:'Топ 3 Лучших Места',
+    fdesc:'Предлагаем лучший туристический опыт по всему миру.',
+    fdest:'Направления',fcon:'Контакты',frights:'Все права защищены.'
+  },
+  en:{
+    badge:'Premium Travel Service',h1:'Discover',h2:'The World',
+    sub:'Explore 5 incredible countries and discover their unique places. Unforgettable adventures await you.',
+    cta:'Explore Countries',s1:'Countries',s2:'Best Places',s3:'Languages',scroll:'Scroll',
+    slbl:'Travel Destinations',stit:'Top 5 Countries',sdesc:'Click on a country to discover its most famous places',
+    cpla:'3 best places',cbtn:'Explore',
+    cap:'Capital',cur:'Currency',bst:'Best Time',lng:'Language',
+    phd:'Top 3 Best Places',
+    fdesc:'We offer the best travel experiences around the world.',
+    fdest:'Destinations',fcon:'Contact',frights:'All rights reserved.'
+  }
+};
+
+/* ──────────────────────────────────────────
+   STATE
+────────────────────────────────────────── */
+let lang = 'uz';
+
+/* ──────────────────────────────────────────
+   PARTICLES
+────────────────────────────────────────── */
+(function(){
+  const c = document.getElementById('parts');
+  for(let i=0;i<40;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const s = Math.random()*3+1;
+    p.style.cssText = `left:${Math.random()*100}%;bottom:${Math.random()*30}%;width:${s}px;height:${s}px;animation-delay:${Math.random()*10}s;animation-duration:${Math.random()*12+8}s`;
+    c.appendChild(p);
+  }
+})();
+
+/* ──────────────────────────────────────────
+   HEADER SCROLL + PARALLAX
+────────────────────────────────────────── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 60);
+  const hb = document.getElementById('hbg');
+  if(hb) hb.style.transform = `scale(1.06) translateY(${window.scrollY*0.28}px)`;
+},{passive:true});
+
+/* ──────────────────────────────────────────
+   LANGUAGE
+────────────────────────────────────────── */
+function setLang(l){
+  lang = l;
+  // Update buttons
+  document.querySelectorAll('.lang-btn').forEach((b,i)=>{
+    const ls = ['uz','ru','en'];
+    b.classList.toggle('active', ls[i]===l);
+  });
+  // Update static text
+  const t = T[l];
+  const ids = {
+    t_badge:'badge',t_h1:'h1',t_h2:'h2',t_sub:'sub',t_cta:'cta',
+    t_s1:'s1',t_s2:'s2',t_s3:'s3',t_scroll:'scroll',
+    t_slbl:'slbl',t_stit:'stit',t_sdesc:'sdesc',
+    t_fdesc:'fdesc',t_fdest:'fdest',t_fcon:'fcon',t_frights:'frights'
+  };
+  for(const [id,key] of Object.entries(ids)){
+    const el = document.getElementById(id);
+    if(el) el.textContent = t[key];
+  }
+  // Re-render cards
+  renderCards();
+  document.documentElement.lang = l;
+}
+
+/* ──────────────────────────────────────────
+   RENDER CARDS
+────────────────────────────────────────── */
+function renderCards(){
+  const grid = document.getElementById('cgrid');
+  const t = T[lang];
+  grid.innerHTML = DATA.map((c,i)=>`
+    <div class="c-card" onclick="openModal('${c.id}')" tabindex="0"
+      onkeydown="if(event.key==='Enter')openModal('${c.id}')"
+      aria-label="${c.name[lang]}"
+      style="animation:fu 0.6s ${i*0.1}s both">
+      <div class="c-img">
+        <img src="${c.cover}" alt="${c.name[lang]}" loading="lazy"
+          onerror="this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=600&q=80'"/>
+      </div>
+      <div class="c-overlay"></div>
+      <div class="c-glow"></div>
+      <div class="c-body">
+        <span class="c-flag">${c.flag}</span>
+        <div class="c-name">${c.name[lang]}</div>
+        <div class="c-sub">${t.cpla}</div>
+        <div class="c-cta"><span>${t.cbtn}</span><i class="fa-solid fa-arrow-right" style="font-size:11px"></i></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ──────────────────────────────────────────
+   MODAL
+────────────────────────────────────────── */
+function openModal(id){
+  const c = DATA.find(x=>x.id===id);
+  if(!c) return;
+  const t = T[lang];
+
+  document.getElementById('mImg').src = c.cover;
+  document.getElementById('mImg').alt = c.name[lang];
+  document.getElementById('mFlag').textContent = c.flag;
+  document.getElementById('mName').textContent = c.name[lang];
+  document.getElementById('mDesc').textContent = c.desc[lang];
+  document.getElementById('mPlacesHd').textContent = t.phd;
+
+  document.getElementById('mChips').innerHTML = [
+    {icon:'fa-city',    lbl:t.cap, val:c.capital[lang]},
+    {icon:'fa-coins',   lbl:t.cur, val:c.currency[lang]},
+    {icon:'fa-sun',     lbl:t.bst, val:c.bestTime[lang]},
+    {icon:'fa-language',lbl:t.lng, val:c.lang[lang]}
+  ].map(x=>`
+    <div class="chip">
+      <div class="chip-icon"><i class="fa-solid ${x.icon}"></i></div>
+      <div><div class="chip-lbl">${x.lbl}</div><div class="chip-val">${x.val}</div></div>
+    </div>`).join('');
+
+  document.getElementById('mPlaces').innerHTML = c.places.map((p,i)=>`
+    <div class="p-card">
+      <div class="p-img">
+        <img src="${p.img}" alt="${p.name[lang]}" loading="lazy"
+          onerror="this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?auto=format&fit=crop&w=600&q=80'"/>
+        <div class="p-num">${i+1}</div>
+      </div>
+      <div class="p-info">
+        <div class="p-name">${p.name[lang]}</div>
+        <p class="p-desc">${p.desc[lang]}</p>
+      </div>
+    </div>`).join('');
+
+  const ov = document.getElementById('overlay');
+  ov.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modal').scrollTop = 0;
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function bgClose(e){
+  if(e.target === document.getElementById('overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ──────────────────────────────────────────
+   INIT
+────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  renderCards();
+  // Hero parallax init
+  setTimeout(()=>{
+    const hb = document.getElementById('hbg');
+    if(hb) hb.style.transform = 'scale(1)';
+    setTimeout(()=>{ if(hb) hb.style.transform = 'scale(1.06)'; },50);
+  },100);
+});
+</script>
+</body>
+</html>
+
